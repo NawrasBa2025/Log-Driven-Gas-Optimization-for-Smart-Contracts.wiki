@@ -20,13 +20,15 @@ This page documents the `config.yaml` used by **XES Analyzer** and shows which k
   - `STATUS_KEY`: Tx status (EVM logs)  
   - `GAS_KEY`: Gas used (EVM logs)  
   - `GAS_LIMIT_KEY`: Gas limit (EVM logs)
+  - `LONG_TRACE_IDENTIFIER`: Trace identifier attribute (e.g., `ident:piid`)
 
 - **Timing / limits**  
   - `TIME_THRESHOLD_SECONDS`: Window for **merge** and **sequence** detectors  
   - `MAX_SEQUENCE_LENGTH`: Max length for short-time sequence mining  
-  - `maximal_sequence_suggestion`: Cap for “top-N sequences” shown  
+  - `MAX_SEQ_SUGGESTIONS`: Cap for “top-N sequences” shown  
   - `PERCENTILE`: Percentile cutoff for long-trace detection  
   - `NUM_LONGEST_TRACES`: How many longest traces to list
+  - `MAX_OUT_OF_GAS_SUGGESTIONS`: Cap for “top-N out-of-gas” shown
 
 - **User fallback (when `USER_KEY` is missing)**  
   - `FALLBACK_USER_FROM_TRACE`: If true, pull a trace-level attribute as “user”  
@@ -78,6 +80,7 @@ USER_KEY: "org:resource"
 STATUS_KEY: "status"
 GAS_KEY: "gas"
 GAS_LIMIT_KEY: "gasLimit"
+LONG_TRACE_IDENTIFIER: "ident:piid"
 
 # --- Feature flags (enable/disable detectors) ---
 features:
@@ -101,9 +104,10 @@ Severity_limits:
 # --- Detector thresholds & limits ---
 TIME_THRESHOLD_SECONDS: 10
 MAX_SEQUENCE_LENGTH: 7
-maximal_sequence_suggestion: 3
+MAX_SEQ_SUGGESTIONS: 3
 PERCENTILE: 80
 NUM_LONGEST_TRACES: 5
+MAX_OUT_OF_GAS_SUGGESTIONS: 5
 
 # --- User fallback (when USER_KEY is missing) ---
 FALLBACK_USER_FROM_TRACE: false
@@ -118,8 +122,8 @@ TRACE_USER_ATTR: "concept:name"
 |---|---|---|---|---|
 | **Merge candidates** | `features.merge` | `TIMESTAMP_KEY`, `USER_KEY` (recommended), `ACTIVITY_KEY` (for counts by activity) | `TIME_THRESHOLD_SECONDS` | Consecutive events by the same user within the time window. |
 | **Redundancy** | `features.redundancy` | `ACTIVITY_KEY` (required), `USER_KEY` (recommended) | — | Back-to-back identical activities (often per user when available). |
-| **Short-time sequences** | `features.sequence` | `TIMESTAMP_KEY`, `ACTIVITY_KEY`, `USER_KEY` (recommended) | `TIME_THRESHOLD_SECONDS`, `MAX_SEQUENCE_LENGTH`, `maximal_sequence_suggestion` | Frequent windows (length 3..N) that complete within the time window. |
-| **Long traces** | `features.trace_length` | — | `PERCENTILE`, `NUM_LONGEST_TRACES` | Trace length vs percentile threshold; lists longest traces. |
+| **Short-time sequences** | `features.sequence` | `TIMESTAMP_KEY`, `ACTIVITY_KEY`, `USER_KEY` (recommended) | `TIME_THRESHOLD_SECONDS`, `MAX_SEQUENCE_LENGTH`, `MAX_SEQ_SUGGESTIONS` | Frequent windows (length 3..N) that complete within the time window. |
+| **Long traces** | `features.trace_length` | — | `PERCENTILE`, `NUM_LONGEST_TRACES`, `LONG_TRACE_IDENTIFIER` | Trace length vs percentile threshold; lists longest traces. |
 | **Out-of-gas exception** | `features.out_of_gas_exception` | `STATUS_KEY`, `GAS_KEY`, `GAS_LIMIT_KEY` | — | EVM-style: `status == "0x0"` and `gas == gasLimit`. |
 
 
