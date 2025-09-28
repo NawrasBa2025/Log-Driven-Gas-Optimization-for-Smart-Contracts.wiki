@@ -70,16 +70,16 @@ Optional pages in the report and (if Inductive Miner is enabled) a small conform
 
 ```yaml
 # --- File paths ---
-LOG_FILE_PATH: "./your-log.xes"
+LOG_FILE_PATH: "./augur.xes"
 PDF_OUTPUT_PATH: "./report.pdf"
 
 # --- XES attribute keys (remap to match your log) ---
 TIMESTAMP_KEY: "time:timestamp"
 ACTIVITY_KEY: "concept:name"
-USER_KEY: "org:resource"
-STATUS_KEY: "status"
-GAS_KEY: "gas"
-GAS_LIMIT_KEY: "gasLimit"
+USER_KEY: "requester"
+STATUS_KEY: "txSuccessful"
+GAS_KEY: "gasUsed"
+GAS_LIMIT_KEY: "gas"
 LONG_TRACE_IDENTIFIER: "ident:piid"
 
 # --- Feature flags (enable/disable detectors) ---
@@ -98,21 +98,22 @@ miners:
 
 # --- Severity bucketing (counts -> Low/Medium/High) ---
 Severity_limits:
-  high: 3
-  medium: 2
+  high: 220
+  medium: 70
 
 # --- Detector thresholds & limits ---
-TIME_THRESHOLD_SECONDS: 10
+TIME_THRESHOLD_SECONDS: 60
 MAX_SEQUENCE_LENGTH: 7
-MAX_SEQ_SUGGESTIONS: 3
-PERCENTILE: 80
-NUM_LONGEST_TRACES: 5
+MAX_SEQ_SUGGESTIONS: 5
+PERCENTILE: 99
+MAX_LONG_TRACE_SUGGESTIONS: 5
 MAX_OUT_OF_GAS_SUGGESTIONS: 5
 
 # --- User fallback (when USER_KEY is missing) ---
 FALLBACK_USER_FROM_TRACE: false
 TRACE_USER_ATTR: "concept:name"
 ```
+
 
 ---
 
