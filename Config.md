@@ -48,7 +48,7 @@ This page documents the `config.yaml` used by **XES Analyzer** and shows which k
 - **Severity bucketing**
   ```yaml
   Severity_limits:
-    heigh: 3   # NOTE: key name is intentionally "heigh" (used by code)
+    high: 3   # NOTE: key name is intentionally "high" (used by code)
     medium: 2
   ```
 
@@ -98,7 +98,7 @@ miners:
 
 # --- Severity bucketing (counts -> Low/Medium/High) ---
 Severity_limits:
-  heigh: 3
+  high: 3
   medium: 2
 
 # --- Detector thresholds & limits ---
