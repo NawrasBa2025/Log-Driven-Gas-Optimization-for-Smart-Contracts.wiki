@@ -27,7 +27,7 @@ This page documents the `config.yaml` used by **XES Analyzer** and shows which k
   - `MAX_SEQUENCE_LENGTH`: Max length for short-time sequence mining  
   - `MAX_SEQ_SUGGESTIONS`: Cap for “top-N sequences” shown  
   - `PERCENTILE`: Percentile cutoff for long-trace detection  
-  - `NUM_LONGEST_TRACES`: How many longest traces to list
+  - `MAX_LONG_TRACE_SUGGESTIONS`: How many longest traces to list
   - `MAX_OUT_OF_GAS_SUGGESTIONS`: Cap for “top-N out-of-gas” shown
 
 - **User fallback (when `USER_KEY` is missing)**  
@@ -124,7 +124,7 @@ TRACE_USER_ATTR: "concept:name"
 | **Merge candidates** | `features.merge` | `TIMESTAMP_KEY`, `USER_KEY` (recommended), `ACTIVITY_KEY` (for counts by activity) | `TIME_THRESHOLD_SECONDS` | Consecutive events by the same user within the time window. |
 | **Redundancy** | `features.redundancy` | `ACTIVITY_KEY` (required), `USER_KEY` (recommended) | — | Back-to-back identical activities (often per user when available). |
 | **Short-time sequences** | `features.sequence` | `TIMESTAMP_KEY`, `ACTIVITY_KEY`, `USER_KEY` (recommended) | `TIME_THRESHOLD_SECONDS`, `MAX_SEQUENCE_LENGTH`, `MAX_SEQ_SUGGESTIONS` | Frequent windows (length 3..N) that complete within the time window. |
-| **Long traces** | `features.trace_length` | — | `PERCENTILE`, `NUM_LONGEST_TRACES`, `LONG_TRACE_IDENTIFIER` | Trace length vs percentile threshold; lists longest traces. |
+| **Long traces** | `features.trace_length` | — | `PERCENTILE`, `MAX_LONG_TRACE_SUGGESTIONS`, `LONG_TRACE_IDENTIFIER` | Trace length vs percentile threshold; lists longest traces. |
 | **Out-of-gas exception** | `features.out_of_gas_exception` | `STATUS_KEY`, `GAS_KEY`, `GAS_LIMIT_KEY` | — | EVM-style: `status == "0x0"` and `gas == gasLimit`. |
 
 
